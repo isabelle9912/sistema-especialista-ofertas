@@ -1,6 +1,6 @@
-# Integração opcional com o BlueBot
+# Integração opcional com o bot de ofertas
 
-Repositório do bot: `BlueBot` (BootAfiliados).
+Repositório do bot de ofertas na pasta `../BlueBot` (nome técnico da pasta no disco).
 
 ## Dependência local
 
@@ -16,8 +16,8 @@ Substitui ou complementa o bloco inicial de filtros em `process_message` (`bot.p
 
 ## Configuração espelhada
 
-| BlueBot (`.env`) | Sistema especialista |
-| ---------------- | -------------------- |
+| Bot de ofertas (`.env`) | Sistema especialista |
+| ----------------------- | -------------------- |
 | `ENABLED_MARKETPLACES` | `ConfiguracaoTriagem.marketplaces_habilitados` |
 | `FILTER_KEYWORDS` | `ConfiguracaoTriagem.frases_bloqueadas` |
 

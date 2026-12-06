@@ -15,7 +15,7 @@ O objetivo é **decidir automaticamente** se uma mensagem deve ser **ignorada**,
 
 - **Entrada:** texto bruto de uma mensagem (como recebida do Telegram).
 - **Saída:** `acao_triagem` (`ignorar`, `encaminhar`, `prioridade_alta`), motivos e rastreio de regras.
-- **Fora do escopo deste repositório:** conversão de links de afiliado, envio ao WhatsApp (isso permanece no projeto **BlueBot** / BootAfiliados).
+- **Fora do escopo deste repositório:** conversão de links de afiliado, envio ao WhatsApp (isso permanece no **bot de ofertas**).
 
 ## 3. Arquitetura (UML simplificado)
 
@@ -70,7 +70,7 @@ classDiagram
 2. O `MotorInferencia` percorre as regras por prioridade até estabilizar ou concluir `ignorar`.
 3. Regras de bloqueio (prioridade alta numérica) prevalecem sobre encaminhamento.
 
-## 5. Integração futura com o BlueBot
+## 5. Integração futura com o bot de ofertas
 
 No `bot.py`, após normalizar o texto e **antes** de converter links:
 
