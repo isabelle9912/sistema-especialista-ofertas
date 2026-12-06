@@ -1,6 +1,6 @@
 # Integração opcional com o bot de ofertas
 
-Repositório do bot de ofertas na pasta `../BlueBot` (nome técnico da pasta no disco).
+Repositório do bot de ofertas (projeto irmão no disco, na pasta em que você clonou o bot).
 
 ## Dependência local
 

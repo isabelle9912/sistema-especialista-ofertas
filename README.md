@@ -2,7 +2,7 @@
 
 Projeto da disciplina de **Inteligência Artificial**: sistema especialista em Python que decide se uma mensagem de oferta de afiliados deve ser ignorada, encaminhada ou priorizada.
 
-Domínio de aplicação inspirado no [bot de ofertas](../BlueBot) (Telegram → conversão de links → WhatsApp), mas este repositório contém **somente o motor de IA** (fatos, regras e inferência).
+Domínio de aplicação inspirado no bot de ofertas (Telegram → conversão de links → WhatsApp), mas este repositório contém **somente o motor de IA** (fatos, regras e inferência).
 
 ## Tema
 
