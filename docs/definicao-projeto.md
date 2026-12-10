@@ -2,7 +2,7 @@
 
 **Disciplina:** Inteligência Artificial  
 **Tema:** Inferência em lógica de 1ª ordem (sistema especialista)  
-**Trio:** _(Eric, Isabelle, Vitório)_  
+**Trio:** Isabelle, Éric e Vitório  
 **Data:** 26/11/2026  
 
 ## 1. Problema

@@ -14,7 +14,11 @@ from triagem_ofertas import ConfiguracaoTriagem, SistemaTriagemOfertas
 
 EXEMPLOS = [
     (
-        "Amazon 40% OFF\nhttps://www.amazon.com.br/dp/B0EXAMPLE",
+        "Notebook https://www.amazon.com.br/dp/B0EXAMPLE",
+        ConfiguracaoTriagem(),
+    ),
+    (
+        "50% OFF https://www.amazon.com.br/dp/B0EXAMPLE",
         ConfiguracaoTriagem(),
     ),
     (
@@ -22,8 +26,8 @@ EXEMPLOS = [
         ConfiguracaoTriagem(),
     ),
     (
-        "ML pausado https://produto.mercadolivre.com.br/MLB-123",
-        ConfiguracaoTriagem(marketplaces_habilitados={"amazon"}),
+        "70% OFF bit.ly/oferta",
+        ConfiguracaoTriagem(),
     ),
 ]
 

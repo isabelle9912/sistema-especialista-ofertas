@@ -1,0 +1,130 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Length 3341 >>
+stream
+BT
+/F1 16 Tf
+1 0 0 1 50 790 Tm (Defini\347\343o do projeto \227 Sistema Especialista de Triagem de Ofertas) Tj
+/F1 11 Tf
+1 0 0 1 50 768 Tm () Tj
+1 0 0 1 50 753 Tm (Disciplina: Intelig\352ncia Artificial) Tj
+1 0 0 1 50 738 Tm (Tema: Infer\352ncia em l\363gica de 1\252 ordem \(sistema especialista\)) Tj
+1 0 0 1 50 723 Tm (Trio: Isabelle, \311ric e Vit\363rio) Tj
+1 0 0 1 50 708 Tm (Data: 26/11/2026) Tj
+1 0 0 1 50 693 Tm () Tj
+/F1 14 Tf
+1 0 0 1 50 678 Tm (1. Problema) Tj
+/F1 11 Tf
+1 0 0 1 50 656 Tm () Tj
+1 0 0 1 50 641 Tm (Grupos de Telegram usados para divulga\347\343o de ofertas misturam mensagens \372teis \(links de) Tj
+1 0 0 1 50 626 Tm (produtos com desconto\) com ru\355do: campanhas de moedas, cupons gen\351ricos, lojas fora da) Tj
+1 0 0 1 50 611 Tm (pol\355tica do canal e links de marketplaces temporariamente desabilitados.) Tj
+1 0 0 1 50 596 Tm () Tj
+1 0 0 1 50 581 Tm (O objetivo \351 decidir automaticamente se uma mensagem deve ser ignorada, encaminhada ou) Tj
+1 0 0 1 50 566 Tm (marcada com prioridade alta, com explica\347\343o audit\341vel \(quais regras dispararam\).) Tj
+1 0 0 1 50 551 Tm () Tj
+/F1 14 Tf
+1 0 0 1 50 536 Tm (2. Escopo) Tj
+/F1 11 Tf
+1 0 0 1 50 514 Tm () Tj
+1 0 0 1 50 499 Tm (Entrada: texto bruto de uma mensagem \(como recebida do Telegram\).) Tj
+1 0 0 1 50 484 Tm (Sa\355da: acao_triagem \(ignorar, encaminhar, prioridade_alta\), motivos e rastreio de regras.) Tj
+1 0 0 1 50 469 Tm (Fora do escopo deste reposit\363rio: convers\343o de links de afiliado e envio ao WhatsApp \(isso) Tj
+1 0 0 1 50 454 Tm (permanece no bot de ofertas\).) Tj
+1 0 0 1 50 439 Tm () Tj
+/F1 14 Tf
+1 0 0 1 50 424 Tm (3. Arquitetura \(UML simplificado\)) Tj
+/F1 11 Tf
+1 0 0 1 50 402 Tm () Tj
+1 0 0 1 50 387 Tm (Fato, Condicao e Regra formam a base de produ\347\343o. BaseConhecimento guarda fatos e regras.) Tj
+1 0 0 1 50 372 Tm (ExtratorFatos l\352 o texto e grava fatos. MotorInferencia consulta a base.) Tj
+1 0 0 1 50 357 Tm (SistemaTriagemOfertas usa o extrator e o motor.) Tj
+1 0 0 1 50 342 Tm () Tj
+1 0 0 1 50 327 Tm (Fato: nome, valor, origem.) Tj
+1 0 0 1 50 312 Tm (Condicao: fato, valor, operador; satisfeita_por\(BaseConhecimento\).) Tj
+1 0 0 1 50 297 Tm (Regra: identificador, condicoes, conclusoes; aplicavel\(\) e aplicar\(\).) Tj
+1 0 0 1 50 282 Tm (BaseConhecimento: adicionar_fato\(\), obter\(\), cadastrar_regra\(\).) Tj
+1 0 0 1 50 267 Tm (ExtratorFatos: extrair\(texto\) produz fatos na base.) Tj
+1 0 0 1 50 252 Tm (MotorInferencia: inferir\(\) produz ResultadoTriagem.) Tj
+1 0 0 1 50 237 Tm (SistemaTriagemOfertas: avaliar\(texto\) produz ResultadoTriagem.) Tj
+1 0 0 1 50 222 Tm (Rela\347\365es: Regra usa Condicao. BaseConhecimento guarda Fato e Regra. MotorInferencia e) Tj
+1 0 0 1 50 207 Tm (ExtratorFatos usam BaseConhecimento. SistemaTriagemOfertas usa ExtratorFatos e) Tj
+1 0 0 1 50 192 Tm (MotorInferencia.) Tj
+1 0 0 1 50 177 Tm () Tj
+/F1 14 Tf
+1 0 0 1 50 162 Tm (4. Estrat\351gia de infer\352ncia) Tj
+/F1 11 Tf
+1 0 0 1 50 140 Tm () Tj
+1 0 0 1 50 125 Tm (Encadeamento para frente \(forward chaining\):) Tj
+1 0 0 1 50 110 Tm (1. O ExtratorFatos instancia fatos observ\341veis a partir do texto \(links, descontos, flags) Tj
+1 0 0 1 50 95 Tm (de bloqueio\).) Tj
+1 0 0 1 50 80 Tm (2. O MotorInferencia percorre as regras por prioridade at\351 estabilizar ou concluir) Tj
+1 0 0 1 50 65 Tm (ignorar.) Tj
+ET
+endstream
+endobj
+3 0 obj
+<< /Length 1410 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 50 790 Tm (3. Regras de bloqueio \(prioridade alta num\351rica\) prevalecem sobre encaminhamento.) Tj
+1 0 0 1 50 775 Tm () Tj
+/F1 14 Tf
+1 0 0 1 50 760 Tm (5. Integra\347\343o futura com o bot de ofertas) Tj
+/F1 11 Tf
+1 0 0 1 50 738 Tm () Tj
+1 0 0 1 50 723 Tm (No bot.py, ap\363s normalizar o texto e antes de converter links, o sistema avalia a) Tj
+1 0 0 1 50 708 Tm (mensagem. Se a a\347\343o for ignorar, o bot registra os motivos e n\343o encaminha.) Tj
+1 0 0 1 50 693 Tm () Tj
+1 0 0 1 50 678 Tm (Instala\347\343o sugerida no ambiente do bot: pip install -e) Tj
+1 0 0 1 50 663 Tm (/caminho/para/sistema-especialista-ofertas.) Tj
+1 0 0 1 50 648 Tm () Tj
+/F1 14 Tf
+1 0 0 1 50 633 Tm (6. Limita\347\365es conhecidas) Tj
+/F1 11 Tf
+1 0 0 1 50 611 Tm () Tj
+1 0 0 1 50 596 Tm (Extra\347\343o de fatos usa padr\365es regex; mensagens muito formatadas ou links encurtados) Tj
+1 0 0 1 50 581 Tm (incomuns podem n\343o ser classificados.) Tj
+1 0 0 1 50 566 Tm (N\343o h\341 aprendizado: novas pol\355ticas exigem novas regras ou ajuste de configura\347\343o.) Tj
+1 0 0 1 50 551 Tm (Desconto \351 lido apenas por padr\365es NN% no texto.) Tj
+1 0 0 1 50 536 Tm () Tj
+/F1 14 Tf
+1 0 0 1 50 521 Tm (7. Refer\352ncia) Tj
+/F1 11 Tf
+1 0 0 1 50 499 Tm () Tj
+1 0 0 1 50 484 Tm (RUSSELL, Stuart; NORVIG, Peter. Intelig\352ncia Artificial: Uma Abordagem Moderna. 4. ed.) Tj
+1 0 0 1 50 469 Tm (Elsevier.) Tj
+ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 6 0 R /MediaBox [0 0 595 842] /Contents 2 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 6 0 R /MediaBox [0 0 595 842] /Contents 3 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+6 0 obj
+<< /Type /Pages /Count 2 /Kids [4 0 R 5 0 R] >>
+endobj
+7 0 obj
+<< /Type /Catalog /Pages 6 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000106 00000 n 
+0000003499 00000 n 
+0000004961 00000 n 
+0000005087 00000 n 
+0000005213 00000 n 
+0000005276 00000 n 
+trailer
+<< /Size 8 /Root 7 0 R >>
+startxref
+5325
+%%EOF

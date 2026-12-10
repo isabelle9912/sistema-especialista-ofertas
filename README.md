@@ -1,5 +1,7 @@
 # Sistema Especialista de Triagem de Ofertas
 
+**Trio:** Isabelle, Éric e Vitório.
+
 Projeto da disciplina de **Inteligência Artificial**: sistema especialista em Python que decide se uma mensagem de oferta de afiliados deve ser ignorada, encaminhada ou priorizada.
 
 Domínio de aplicação inspirado no bot de ofertas (Telegram → conversão de links → WhatsApp), mas este repositório contém **somente o motor de IA** (fatos, regras e inferência).
@@ -21,6 +23,8 @@ src/triagem_ofertas/
   sistema.py           # Fachada SistemaTriagemOfertas
 tests/                 # Testes unitários
 docs/definicao-projeto.md
+docs/definicao-projeto.pdf
+docs/roteiro-apresentacao.md
 ```
 
 ## Requisitos
@@ -66,20 +70,54 @@ resultado = sistema.avaliar("50% https://www.amazon.com.br/dp/1")
 assert resultado.acao == AcaoTriagem.PRIORIDADE_ALTA
 ```
 
-## Resultados (amostra)
+## Resultados
 
-| Entrada resumida | Ação | Regra principal |
-| ---------------- | ---- | --------------- |
-| Link Amazon válido | `encaminhar` | R06 |
+Saída real de `python main.py`:
+
+```
+Mensagem:
+Notebook https://www.amazon.com.br/dp/B0EXAMPLE
+Ação: encaminhar
+Motivos:
+  - Encaminhar ofertas válidas com marketplace habilitado.
+Regras: R06_encaminhar_padrao
+------------------------------------------------------------
+Mensagem:
+50% OFF https://www.amazon.com.br/dp/B0EXAMPLE
+Ação: prioridade_alta
+Motivos:
+  - Priorizar ofertas com desconto percentual alto.
+Regras: R05_desconto_alto
+------------------------------------------------------------
+Mensagem:
+Magalu https://www.magazineluiza.com.br/produto/123
+Ação: ignorar
+Motivos:
+  - Ignorar links da Magazine Luiza.
+Regras: R02_loja_magalu
+------------------------------------------------------------
+Mensagem:
+70% OFF bit.ly/oferta
+Ação: ignorar
+```
+
+| Entrada | Ação | Regra |
+| ------- | ---- | ----- |
+| Notebook + link Amazon | `encaminhar` | R06 |
 | 50% + Amazon | `prioridade_alta` | R05 |
 | Link Magalu | `ignorar` | R02 |
-| ML com marketplace só Amazon habilitado | `ignorar` | R04 |
+| ML com só Amazon habilitado | `ignorar` | R04 |
+| 70% em `bit.ly/oferta` | `ignorar` | nenhuma |
 
-Falhas típicas: mensagens sem `%` explícito não ganham prioridade alta; links fora dos padrões regex não contam como marketplace.
+O último caso é uma falha conhecida: o desconto de 70% aparece no texto, mas `bit.ly` não é um domínio cadastrado. Sem marketplace habilitado, R05 e R06 não disparam e nenhuma regra explica a decisão. O mesmo acontece com mensagem sem link.
+
+Mensagem sem `%` explícito também não ganha prioridade alta: 29% na Amazon encaminha (R06); a partir de 30% prioriza (R05).
 
 ## Documentação acadêmica
 
-Ver [docs/definicao-projeto.md](docs/definicao-projeto.md) (exportar para PDF para a Entrega 1).
+Definição do projeto: [docs/definicao-projeto.md](docs/definicao-projeto.md) e [docs/definicao-projeto.pdf](docs/definicao-projeto.pdf).
+
+Roteiro da demonstração: [docs/roteiro-apresentacao.md](docs/roteiro-apresentacao.md).
 
 Integração opcional com o bot: [docs/integracao-bot-de-ofertas.md](docs/integracao-bot-de-ofertas.md).
 
