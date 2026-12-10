@@ -1,18 +1,26 @@
-# Integração opcional com o bot de ofertas
+# Integração com o bot de ofertas
 
-Repositório do bot de ofertas (projeto irmão no disco, na pasta em que você clonou o bot).
+O bot funcional está em `../boot-afiliados` (ao lado deste repositório). `process_message`, em `bot.py`, chama `decidir_encaminhamento` de `triagem_bot.py` depois de normalizar o texto e antes de converter links.
 
 ## Dependência local
 
 Com o venv do bot ativo:
 
 ```bash
-pip install -e /home/bomba/Projetos/afiliados/sistema-especialista-ofertas
+pip install -e ../sistema-especialista-ofertas
 ```
 
-## Onde plugar
+Se o pacote não estiver instalado, `triagem_bot.py` também encontra o código em `../sistema-especialista-ofertas/src`.
 
-Substitui ou complementa o bloco inicial de filtros em `process_message` (`bot.py`), mantendo conversão de links e envio inalterados.
+## Demonstração sem Telegram
+
+Na pasta do bot:
+
+```bash
+python demo_triagem.py
+```
+
+Esse comando usa a mesma função do `process_message` e imprime as quatro decisões da apresentação. Não converte link e não envia mensagem.
 
 ## Configuração espelhada
 
@@ -21,10 +29,12 @@ Substitui ou complementa o bloco inicial de filtros em `process_message` (`bot.p
 | `ENABLED_MARKETPLACES` | `ConfiguracaoTriagem.marketplaces_habilitados` |
 | `FILTER_KEYWORDS` | `ConfiguracaoTriagem.frases_bloqueadas` |
 
+Uma frase em `FILTER_KEYWORDS` faz a regra R03 ignorar a mensagem inteira. No bot antigo, essa frase só era apagada do texto.
+
 ## Ações
 
 | `AcaoTriagem` | Comportamento no bot |
 | ------------- | -------------------- |
 | `IGNORAR` | `return` sem encaminhar |
-| `ENCAMINHAR` | fluxo atual |
-| `PRIORIDADE_ALTA` | fluxo atual + prefixo opcional na mensagem (ex. `🔥`) |
+| `ENCAMINHAR` | fluxo atual, com o texto já limpo |
+| `PRIORIDADE_ALTA` | fluxo atual, com prefixo `🔥` |

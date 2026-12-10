@@ -48,4 +48,15 @@ Quatro saídas, nesta ordem:
 
 O sistema não aprende política nova. Política nova é regra nova ou ajuste de `ConfiguracaoTriagem`. Desconto só conta se o texto tiver o padrão `NN%`.
 
-Se perguntarem do Mercado Livre pausado: com só a Amazon habilitada, um link do Mercado Livre cai em `ignorar` pela R04 (`test_ignorar_ml_quando_desabilitado`).
+Se perguntarem do Mercado Livre pausado: com só a Amazon habilitada, um link do Mercado Livre cai em `ignorar` pela R04 (`test_ignorar_ml_quando_desabilitado`). O bot ainda recusa o link cru de um marketplace desligado, mesmo que outra loja da mensagem esteja habilitada.
+
+## 6. Integração com o bot
+
+Na pasta `boot-afiliados`, o `process_message` chama `decidir_encaminhamento` antes de converter o link. Para mostrar isso sem abrir o Telegram:
+
+```bash
+cd ../boot-afiliados
+python demo_triagem.py
+```
+
+`ignorar` não segue. `encaminhar` seguiria para a conversão. `prioridade_alta` seguiria com `🔥` na frente do texto.

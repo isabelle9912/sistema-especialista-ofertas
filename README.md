@@ -119,7 +119,7 @@ Definição do projeto: [docs/definicao-projeto.md](docs/definicao-projeto.md) e
 
 Roteiro da demonstração: [docs/roteiro-apresentacao.md](docs/roteiro-apresentacao.md).
 
-Integração opcional com o bot: [docs/integracao-bot-de-ofertas.md](docs/integracao-bot-de-ofertas.md).
+Integração com o bot: [docs/integracao-bot-de-ofertas.md](docs/integracao-bot-de-ofertas.md). Na pasta do bot, `python demo_triagem.py` mostra as quatro decisões sem abrir o Telegram.
 
 ## Licença
 
