@@ -60,3 +60,7 @@ python demo_triagem.py
 ```
 
 `ignorar` não segue. `encaminhar` seguiria para a conversão. `prioridade_alta` seguiria com `🔥` na frente do texto.
+
+## 7. Teste real (opcional)
+
+Se quiser mostrar produção em vez só da demo: [teste-real-com-bot.md](teste-real-com-bot.md) — quatro mensagens reais, logs do terminal e tabela para slide (ignorar sem regra, R04 AliExpress, R06 Amazon + WhatsApp).
